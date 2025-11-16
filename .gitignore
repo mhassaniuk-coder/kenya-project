@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Build outputs
+dist/
+build/
+uploads/
+
+# Logs
+*.log
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/
+
+# Docker
+*.pid
+
+
+.github/instructions/kluster-code-verify.instructions.md
+.kluster
+
+
+.cursor/rules/kluster-code-verify.mdc

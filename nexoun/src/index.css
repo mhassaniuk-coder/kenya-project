@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .cursor-panel {
+    @apply bg-cursor-dark-light border border-gray-700 rounded-lg;
+  }
+
+  .cursor-button {
+    @apply bg-cursor-blue hover:bg-cursor-blue-light text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+  }
+
+  .cursor-button-secondary {
+    @apply bg-cursor-gray-700 hover:bg-cursor-gray-600 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+  }
+
+  .cursor-input {
+    @apply bg-cursor-gray-800 border border-gray-600 text-white px-3 py-2 rounded-lg focus:border-cursor-blue focus:outline-none transition-colors duration-200;
+  }
+
+  .cursor-text {
+    @apply text-gray-300;
+  }
+
+  .cursor-text-secondary {
+    @apply text-gray-400;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #4b5563 #1f2937;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #1f2937;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+  }
+
+  .editor-glow {
+    box-shadow: 0 0 0 1px rgba(0, 122, 204, 0.3), 0 0 20px rgba(0, 122, 204, 0.1);
+  }
+
+  .ai-chat-bubble {
+    @apply bg-cursor-blue bg-opacity-10 border border-cursor-blue border-opacity-20 rounded-lg p-3 text-sm;
+  }
+
+  .file-explorer-item {
+    @apply flex items-center px-2 py-1 cursor-pointer hover:bg-cursor-gray-700 rounded text-sm transition-colors duration-150;
+  }
+
+  .file-explorer-item.active {
+    @apply bg-cursor-blue bg-opacity-20 text-cursor-blue;
+  }
+
+  .status-bar {
+    @apply bg-cursor-gray-800 border-t border-gray-700 px-4 py-1 text-xs text-gray-400 flex items-center justify-between;
+  }
+
+  .tab {
+    @apply bg-cursor-dark-light border border-gray-700 px-4 py-2 cursor-pointer flex items-center gap-2 hover:bg-cursor-gray-700 transition-colors duration-150;
+  }
+
+  .tab.active {
+    @apply bg-cursor-gray-800 border-b-cursor-blue border-b-2;
+  }
+
+  .terminal {
+    @apply bg-black text-green-400 font-mono text-sm p-2 h-48 overflow-y-auto scrollbar-thin;
+  }
+
+  .command-prompt {
+    @apply text-green-400;
+  }
+
+  .ai-suggestion {
+    @apply bg-cursor-gray-700 border border-cursor-blue border-opacity-30 rounded-lg p-3 my-2;
+  }
+
+  .ai-suggestion.highlight {
+    @apply border-cursor-blue border-opacity-60 editor-glow;
+  }
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-effect {
+    background: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #007acc 0%, #4ec9b0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

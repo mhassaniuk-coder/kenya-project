@@ -1,0 +1,82 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+
+const ModernAuthCard = ({ 
+  children, 
+  className = '', 
+  variant = 'default',
+  animated = true 
+}) => {
+  const baseClasses = `
+    relative overflow-hidden rounded-2xl
+    transition-all duration-300
+    ${className}
+  `;
+
+  const variantClasses = {
+    default: `
+      bg-white/10 backdrop-blur-lg 
+      border border-white/20 
+      shadow-2xl
+    `,
+    solid: `
+      bg-white shadow-xl
+      border border-gray-100
+    `,
+    dark: `
+      bg-gray-900/10 backdrop-blur-lg 
+      border border-white/10 
+      shadow-2xl
+    `
+  };
+
+  const cardClasses = `${baseClasses} ${variantClasses[variant]}`;
+
+  const hoverEffects = animated ? {
+    whileHover: { 
+      y: -4,
+      scale: 1.02,
+      transition: { duration: 0.2 }
+    }
+  } : {};
+
+  return (
+    <motion.div
+      className={cardClasses}
+      initial={animated ? { opacity: 0, y: 20, scale: 0.95 } : false}
+      animate={animated ? { opacity: 1, y: 0, scale: 1 } : false}
+      transition={{ 
+        duration: 0.5, 
+        ease: [0.4, 0, 0.2, 1] 
+      }}
+      {...hoverEffects}
+    >
+      {/* Background Pattern Overlay */}
+      <div className="absolute inset-0 opacity-30">
+        <div 
+          className="w-full h-full"
+          style={{
+            backgroundImage: `
+              radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 0%, transparent 50%)
+            `,
+            backgroundSize: '80px 80px'
+          }}
+        />
+      </div>
+
+      {/* Subtle Inner Glow */}
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/5 to-transparent" />
+
+      {/* Content */}
+      <div className="relative z-10 p-8">
+        {children}
+      </div>
+
+      {/* Bottom Highlight */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+    </motion.div>
+  );
+};
+
+export default ModernAuthCard;
